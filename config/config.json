@@ -1,0 +1,60 @@
+{
+ "project": "MSPRE",
+ "mock": false,
+ "panel": "panel.csv",
+ "models": "models.csv",
+ "area_map": "area_map_229.csv",
+ "graphs": {
+  "g593": "graph_593.graph"
+ },
+ "n_area": 229,
+ "year_start": 2019,
+ "n_time": 6,
+ "base_rows": "r_all",
+ "base_n_rows": 1374,
+ "main_id": "M0",
+ "hyp_vars": [
+  "z_walking_rate",
+  "z_moderate_pa_rate",
+  "z_public_sport_fac_per100k",
+  "z_village_sport_fac_per100k",
+  "z_university_graduate_share",
+  "z_smoking_rate",
+  "z_high_risk_drinking",
+  "z_general_recipient_rate",
+  "z_screening_uptake"
+ ],
+ "control_vars": [
+  "z_urban_population_share",
+  "z_physicians_per_1000",
+  "z_sex_ratio",
+  "z_fiscal_autonomy",
+  "z_pop80_share"
+ ],
+ "group_denominators": {
+  "대안": 21
+ },
+ "criteria": {
+  "credible_same_min": [
+   8,
+   10
+  ],
+  "same_direction_min": [
+   8,
+   10
+  ]
+ },
+ "extra_files": [
+  "spec/specification.md",
+  "spec/model_list.csv",
+  "spec/fitting_panel.csv",
+  "spec/judgement_settings.json",
+  "spec/kit_port_record.md",
+  "SHA256_prepare.txt",
+  "scripts/10_port_to_kit.py",
+  "scripts/11_judge.py",
+  "scripts/12_test_judge.py",
+  "checks/10_port_to_kit.log",
+  "checks/12_test_judge.log"
+ ]
+}

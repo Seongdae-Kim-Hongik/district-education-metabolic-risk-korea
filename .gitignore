@@ -1,0 +1,24 @@
+# Data, results and logs are never committed
+*.csv
+!config/models.csv
+*.graph
+*.shp
+*.shx
+*.dbf
+*.prj
+*.rds
+*.log
+*.png
+*.json.tmp
+data/
+checks/
+spec/
+results/
+결과/
+기록/
+목록/
+요약/
+summary_judgement/
+manuscript/
+__pycache__/
+.DS_Store

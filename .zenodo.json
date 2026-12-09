@@ -1,0 +1,26 @@
+{
+  "title": "Code for: District education and the intermediate metabolic risk category among screened Korean adults, 2019-2024",
+  "upload_type": "software",
+  "description": "Code, model settings and the model list for a district-level Bayesian spatiotemporal analysis of the share of national health screening examinees with one or two metabolic risk factors in the Republic of Korea, 2019-2024. Source data, analysis panels and results are not included.",
+  "creators": [
+    {
+      "name": "Kim, Seongdae",
+      "affiliation": "SNU College, Seoul National University",
+      "orcid": "0000-0002-1525-0091"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "version": "1.0.0",
+  "keywords": [
+    "metabolic risk factors",
+    "metabolic syndrome",
+    "national health screening",
+    "physical activity",
+    "education",
+    "small-area analysis",
+    "Bayesian spatiotemporal model",
+    "INLA",
+    "Republic of Korea"
+  ]
+}
