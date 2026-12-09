@@ -1,10 +1,10 @@
 """Build the fitting panel (z-scores, row flags, lags, logit offset) and the model list. Outcome-covariate relations are not computed. No model fitting."""
 import os,json,hashlib,pandas as pd,numpy as np
-POOL=os.path.join(os.environ['COMMON_DIR'],'covariates_v2.csv');ST=POOL.replace('.csv','_cell_status.csv')
+POOL=os.path.join(os.environ['COMMON_DIR'],'covariates.csv');ST=POOL.replace('.csv','_cell_status.csv')
 F=['urban_population_share','physicians_per_1000','sex_ratio','fiscal_autonomy','pop80_share']
 Y=['walking_rate','moderate_pa_rate','public_sport_fac_per100k','village_sport_fac_per100k','university_graduate_share','smoking_rate','high_risk_drinking','general_recipient_rate','screening_uptake']
 X=['obesity_rate','university_level_share_incl_enrolled','university_graduate_share_each','university_graduate_share_fixed2015','total_recipient_rate_2013_2024','village_sport_relocated','monthly_drinking_rate','living_alone_elderly','clinics_per100k','traffic_culture_index','hit_and_run_rate','fires_per_10000']
-d=pd.read_csv('data/MSPRE_panel_v2_229x6.csv',dtype={'sigungu_cd':str},encoding='utf-8-sig');o=pd.read_csv('data/MSPRE_companion_outcomes_E_229x6.csv',dtype={'sigungu_cd':str},encoding='utf-8-sig')
+d=pd.read_csv('data/MSPRE_panel_229x6.csv',dtype={'sigungu_cd':str},encoding='utf-8-sig');o=pd.read_csv('data/MSPRE_companion_outcomes_E_229x6.csv',dtype={'sigungu_cd':str},encoding='utf-8-sig')
 p=d[['sigungu_cd','key','year','offset','cases']].copy();p=p.merge(o.drop(columns='key'),on=['sigungu_cd','year'],validate='one_to_one');assert (p.cases==p.cases_pre).all() and len(p)==1374
 p['E']=d.E_std_15_19.values;p['E_crude']=d.E_crude;p['E_sex']=d.E_sex;p['E_pop']=d.E_pop_raw
 q=p.E/p.offset;assert ((q>0)&(q<1)).all();p['logit_pE']=np.log(q/(1-q))

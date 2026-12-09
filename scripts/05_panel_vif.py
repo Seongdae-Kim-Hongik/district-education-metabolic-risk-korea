@@ -1,7 +1,7 @@
-"""Covariate panel (v2) and variance inflation factors. Relations between the outcome (counts, E) and covariates are not examined. No filling."""
+"""Covariate panel and variance inflation factors. Relations between the outcome (counts, E) and covariates are not examined. No filling."""
 import os,hashlib,pandas as pd,numpy as np
 R=os.environ['COMMON_DIR']
-P,S=f'{R}/covariates_v2.csv',f'{R}/covariates_v2_cell_status.csv'
+P,S=f'{R}/covariates.csv',f'{R}/covariates_cell_status.csv'
 for f,h in((P,'adec47ba64bace12'),(S,'40e2de1b5d6d4c4d')):
     assert not os.stat(f).st_flags&0x40000000;assert hashlib.sha256(open(f,'rb').read()).hexdigest()[:16]==h
 FORCED=['urban_population_share','physicians_per_1000','sex_ratio','fiscal_autonomy','pop80_share']
@@ -36,4 +36,4 @@ yv=pd.DataFrame({k:vif(g[A]) for k,g in d.groupby('year')});print('연도별 최
 bw=vif(d.groupby('sigungu_cd')[A].mean());print('지역 평균 VIF 최대',bw.idxmax(),bw.max().round(2))
 r=d[A].corr(method='pearson').loc['university_graduate_share'].drop('university_graduate_share');print('교육과의 상관',r.round(2).to_dict())
 pd.concat(out,axis=1).to_csv('checks/VIF_stepwise.csv',encoding='utf-8-sig');yv.to_csv('checks/VIF_by_year.csv',encoding='utf-8-sig')
-d.sort_values(['sigungu_cd','year']).to_csv('data/MSPRE_panel_v2_229x6.csv',index=False,encoding='utf-8-sig',float_format='%.17g')
+d.sort_values(['sigungu_cd','year']).to_csv('data/MSPRE_panel_229x6.csv',index=False,encoding='utf-8-sig',float_format='%.17g')

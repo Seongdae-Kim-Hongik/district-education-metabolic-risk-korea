@@ -3,7 +3,7 @@ import os,pandas as pd,numpy as np
 S=os.environ['SOURCE_DIR'];R=os.environ['COMMON_DIR'];P0=f'{R}/population_sex_age_229.csv'
 fs=[f'{S}/DT_35007_N136_national_long.csv',f'{S}/DT_35007_N139_national_long.csv',f'{S}/DT_35007_N135.csv',P0]
 for f in fs: assert not os.stat(f).st_flags&0x40000000,('dataless',f)
-B=pd.read_csv('data/MSPRE_panel_v2_229x6.csv',dtype={'sigungu_cd':str},encoding='utf-8-sig').set_index(['sigungu_cd','year']).sort_index()
+B=pd.read_csv('data/MSPRE_panel_229x6.csv',dtype={'sigungu_cd':str},encoding='utf-8-sig').set_index(['sigungu_cd','year']).sort_index()
 # Sex-specific source table (same assignment as script 01; crosswalk that passed the name check)
 d=pd.read_csv(fs[2],dtype=str);d['year']=d.PRD_DE.astype(int);d=d[(d.year>=2019)&(d.ITM_ID=='E01')].copy();d['v']=pd.to_numeric(d.DT.str.replace(',',''))
 m=pd.read_csv(f'{R}/screening_code_crosswalk.csv',dtype=str).dropna(subset=['t'])[['C1','t']].drop_duplicates()

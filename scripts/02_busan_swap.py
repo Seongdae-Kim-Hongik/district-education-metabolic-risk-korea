@@ -3,8 +3,8 @@ import os,pandas as pd
 R=os.environ['COMMON_DIR'];S=os.environ['SOURCE_DIR']
 m=pd.read_csv(f'{R}/screening_code_crosswalk.csv',dtype=str);print(m[m.t.isin(['21120','21130'])].to_string())
 K=pd.read_csv(f'{R}/district_codes_229.csv',dtype=str);print(K[K.sigungu_cd.str.startswith('21')].to_string())
-B=pd.read_csv('data/MSPRE_outcome_offset_E_229x6.csv',dtype={'sigungu_cd':str});o=pd.read_csv(f'{R}/MSPRE_earlier_outcome.csv')
-pool=pd.read_csv(f'{R}/covariates_v2.csv',dtype={'sigungu_cd':str});pool=pool.rename(columns={pool.columns[0]:'sigungu_cd'})
+B=pd.read_csv('data/MSPRE_outcome_offset_E_229x6.csv',dtype={'sigungu_cd':str});o=pd.read_csv(f'{R}/MSPRE_reference_outcome.csv')
+pool=pd.read_csv(f'{R}/covariates.csv',dtype={'sigungu_cd':str});pool=pool.rename(columns={pool.columns[0]:'sigungu_cd'})
 c=B.merge(o[['year','key','cases','offset']],on=['year','key'],suffixes=('','_old')).merge(pool[['sigungu_cd','year','population']],on=['sigungu_cd','year'])
 print(c[c.key.isin(['부산시|강서구','부산시|연제구'])][['sigungu_cd','key','year','cases','cases_old','offset','offset_old','population']].to_string())
 for t in('DT_35007_N135','DT_35007_N138','DT_35007_N098','DT_35007_N001_1'):

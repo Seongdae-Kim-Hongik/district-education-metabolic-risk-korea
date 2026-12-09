@@ -1,7 +1,7 @@
-"""MSPRE outcome: rebuild counts, denominators and expected counts (E) from the official tables (N135: district by sex; N136: national by sex and 15 age groups) by code only, and compare cell by cell with an earlier version of the outcome file. No model fitting."""
+"""MSPRE outcome: rebuild counts, denominators and expected counts (E) from the official tables (N135: district by sex; N136: national by sex and 15 age groups) by code only, and compare cell by cell with an independently built reference outcome file. No model fitting."""
 import os,pandas as pd,numpy as np
 W=os.environ.get('WORK_DIR','.');S=os.environ['SOURCE_DIR'];R=os.environ['COMMON_DIR']
-fs={'N135':f'{S}/DT_35007_N135.csv','N136':f'{S}/DT_35007_N136_national_long.csv','pop':f'{R}/population_sex_age_229.csv','map':f'{R}/screening_code_crosswalk.csv','k229':f'{R}/district_codes_229.csv','old':f'{R}/MSPRE_earlier_outcome.csv'}
+fs={'N135':f'{S}/DT_35007_N135.csv','N136':f'{S}/DT_35007_N136_national_long.csv','pop':f'{R}/population_sex_age_229.csv','map':f'{R}/screening_code_crosswalk.csv','k229':f'{R}/district_codes_229.csv','old':f'{R}/MSPRE_reference_outcome.csv'}
 for k,f in fs.items(): assert not os.stat(f).st_flags&0x40000000,('dataless',f)
 Y=range(2019,2025);num=lambda s:pd.to_numeric(s.str.replace(',',''),errors='coerce')
 d=pd.read_csv(fs['N135'],dtype=str);d['year']=d.PRD_DE.astype(int);d=d[d.year.isin(Y)&(d.ITM_ID=='E01')].copy();d['v']=num(d.DT)

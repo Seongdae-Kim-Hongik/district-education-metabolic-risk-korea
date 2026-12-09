@@ -1,4 +1,6 @@
-# Code for: District education and the intermediate metabolic risk category among screened Korean adults, 2019-2024
+# Code for: Fewer components or more syndrome? District education and the intermediate metabolic risk category among screened Korean adults
+
+Archived version: https://doi.org/10.5281/zenodo.25001244 (all versions: https://doi.org/10.5281/zenodo.24999661)
 
 This repository contains the code, model settings and model list for a district-level analysis of the share of national health screening examinees with one or two metabolic risk factors in the Republic of Korea, 2019-2024. It contains no source data, analysis panels, model results, figures or manuscript text.
 
@@ -8,7 +10,7 @@ The outcome is the number of examinees with one or two of the five metabolic syn
 ## Contents
 | Path | Purpose |
 |---|---|
-| `scripts/01_outcome_E.py` | Rebuilds counts, denominators and expected counts (E) from the source tables by district code; compares with an earlier version of the outcome file |
+| `scripts/01_outcome_E.py` | Rebuilds counts, denominators and expected counts (E) from the source tables by district code; compares with an independently built reference outcome file |
 | `scripts/02_busan_swap.py`, `03_names.py`, `04_offset_vs_N001_1.py` | Checks of district assignment (two Busan district codes are swapped between source tables) and of the denominator against general screening examinees |
 | `scripts/05_panel_vif.py` | Merges the outcome with the covariates and computes variance inflation factors |
 | `scripts/06_outcome_meaning.py` | Builds companion outcomes (one or more, three to five, exactly one, exactly two risk factors) and their E |
@@ -22,7 +24,7 @@ The outcome is the number of examinees with one or two of the five metabolic syn
 
 ## Requirements
 - Python 3.9 or later (the code uses the dict union operator) with pandas, NumPy, GeoPandas and Matplotlib.
-- R 4.6.0 (recorded in the saved model objects) with INLA, Matrix, jsonlite and digest. The INLA version was not recorded in the run logs. Models were fitted with one thread each (`num.threads = "1:1"`).
+- R 4.6.0 (recorded in the saved model objects) with INLA, Matrix, jsonlite and digest. The INLA version was not recorded in the run logs; a different INLA version may shift WAIC, DIC and posterior summaries slightly. Models were fitted with one thread each (`num.threads = "1:1"`).
 - The scripts check `os.stat().st_flags` for cloud placeholder files, which is available on macOS/BSD; the kit runner calls macOS `caffeinate`.
 
 ## How to run
@@ -51,9 +53,9 @@ Several scripts assert SHA-256 hashes of the frozen inputs; these assertions fai
 | `COMMON_DIR/population_sex_age_229.csv` | `t` district code, `year`, `sex`, resident population in 18 five-year age groups `0-4` ... `85+` |
 | `COMMON_DIR/screening_code_crosswalk.csv` | `C1` source region code, `n` name, `t` 229-district code, `role` (district or sub-city district), `src` source table |
 | `COMMON_DIR/district_codes_229.csv` | `sigungu_cd`, `key` (province and district name), `fbd_region` |
-| `COMMON_DIR/MSPRE_earlier_outcome.csv` | earlier version of the outcome file (`year, key, cases, offset, E_*`), used only for comparison |
-| `COMMON_DIR/covariates_v2.csv` | `sigungu_cd, key, year, population, excluded` and the covariates named in `scripts/07_spec_freeze.py` |
-| `COMMON_DIR/covariates_v2_cell_status.csv` | `sigungu_cd, year, variable, flag` (observed, interpolated, carried forward) |
+| `COMMON_DIR/MSPRE_reference_outcome.csv` | independently built reference outcome file (`year, key, cases, offset, E_*`), used only for comparison |
+| `COMMON_DIR/covariates.csv` | `sigungu_cd, key, year, population, excluded` and the covariates named in `scripts/07_spec_freeze.py` |
+| `COMMON_DIR/covariates_cell_status.csv` | `sigungu_cd, year, variable, flag` (observed, interpolated, carried forward) |
 | `MODEL_KIT_DIR/area_map_229.csv` | `sigungu_cd, area` (1-229, graph order), `key, map_region` |
 | `MODEL_KIT_DIR/graph_593.graph` | INLA graph file of district adjacency |
 
